@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Form Validation</title>
+</head>
+<body>
+
+<h2>Registration Form</h2>
+
+<form onsubmit="return validateForm()">
+    Name:
+    <input type="text" id="name">
+    <br><br>
+
+    Email:
+    <input type="text" id="email">
+    <br><br>
+
+    Password:
+    <input type="password" id="password" maxlength="6">
+    <br><br>
+
+    ID:
+    <input type="number" id="id">
+    <br><br>
+
+    Date of Birth:
+    <input type="date" id="dob">
+    <br><br>
+
+    <span id="errorMsg" style="color:red;"></span>
+    <br><br>
+
+    <input type="submit" value="Submit">
+</form>
+
+<script>
+function validateForm() {
+    var name = document.getElementById("name").value.trim();
+    var email = document.getElementById("email").value.trim();
+    var password = document.getElementById("password").value.trim();
+    var id = document.getElementById("id").value.trim();
+    var dob = document.getElementById("dob").value.trim();
+    var errorMsg = document.getElementById("errorMsg");
+
+    errorMsg.innerHTML = "";
+
+    if (name === "") {
+        errorMsg.innerHTML = "Name is required";
+        return false;
+    }
+
+    if (email === "") {
+        errorMsg.innerHTML = "Email is required";
+        return false;
+    }
+
+    var emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+    if (!emailPattern.test(email)) {
+        errorMsg.innerHTML = "Invalid email format";
+        return false;
+    }
+
+    // Password validation (only 6-digit number)
+    var passwordPattern = /^[0-9]{6}$/;
+    if (!passwordPattern.test(password)) {
+        errorMsg.innerHTML = "Password must be exactly 6 digits";
+        return false;
+    }
+
+    if (id === "") {
+        errorMsg.innerHTML = "ID is required";
+        return false;
+    }
+
+    if (dob === "") {
+        errorMsg.innerHTML = "Date of Birth is required";
+        return false;
+    }
+
+    alert("Form submitted successfully");
+    return true;
+}
+</script>
+
+</body>
+</html>

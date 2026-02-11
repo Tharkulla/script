@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Array Operations</title>
+</head>
+<body>
+<script>
+    let a = [];
+
+    let n = parseInt(prompt("Enter the size of array:"), 10);
+
+    for (let i = 0; i < n; i++) {
+        let b = parseInt(prompt("Enter element " + (i + 1)), 10);
+        a.push(b);
+    }
+
+    alert("Original Array: " + a);
+
+    // push()
+    let x = parseInt(prompt("Enter element to PUSH:"), 10);
+    a.push(x);
+    alert("After push(): " + a);
+
+    // pop()
+    a.pop();
+    alert("After pop(): " + a);
+
+    // unshift()
+    let y = parseInt(prompt("Enter element to UNSHIFT:"), 10);
+    a.unshift(y);
+    alert("After unshift(): " + a);
+
+    // shift()
+    a.shift();
+    alert("After shift(): " + a);
+
+    // length
+    alert("Array length: " + a.length);
+
+    // indexOf()
+    let s = parseInt(prompt("Enter element to search:"), 10);
+    let index = a.indexOf(s);
+    alert(index === -1 ? "Element not found" : "Element found at index " + index);
+
+    // sort()
+    a.sort((m, n) => m - n);
+    alert("After sort(): " + a);
+
+    // reverse()
+    a.reverse();
+    alert("After reverse(): " + a);
+</script>
+</body>
+</html>

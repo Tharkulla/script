@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Form Event - Change</title>
+</head>
+<body>
+
+<h3>Select a Course</h3>
+
+<select id="course">
+    <option value="">--Select--</option>
+    <option value="HTML">HTML</option>
+    <option value="CSS">CSS</option>
+    <option value="JavaScript">JavaScript</option>
+	<option value="Java">Java</option>
+	<option value="React js">React js</option>
+</select>
+
+<script>
+document.getElementById("course").addEventListener("change", function () {
+    alert("You selected: " + this.value);
+});
+</script>
+
+</body>
+</html>

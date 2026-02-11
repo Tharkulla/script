@@ -1,0 +1,32 @@
+<html>
+<head>
+<title>Event handling</title>
+
+<script>
+ function chageBackground(){
+     document.body.style.backgroundColor = "Blue";
+ }
+
+ function chageBackground1(){
+     document.body.style.backgroundColor = "Green";
+ }
+
+ document.addEventListener("keydown", function (e) {
+     if (e.key === "r" || e.key === "R") {
+         document.body.style.backgroundColor = "Red";
+     }
+     if (e.key === "y" || e.key === "Y") {
+         document.body.style.backgroundColor = "Yellow";
+     }
+ });
+</script>
+
+</head>
+
+<body ondblclick="chageBackground1()">
+
+<button onclick="chageBackground()">Submit</button>
+
+
+</body>
+</html>
